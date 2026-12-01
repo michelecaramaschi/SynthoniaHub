@@ -6,10 +6,32 @@
  */
 
 const PLACEHOLDER_GRADIENTS = [
-  "linear-gradient(135deg, #ff3ec8, #b445ff)",
-  "linear-gradient(135deg, #b445ff, #29e0ff)",
-  "linear-gradient(135deg, #29e0ff, #ff3ec8)",
+  "linear-gradient(135deg, #1c1a16, #3a3328)",
+  "linear-gradient(135deg, #161512, #4a3d26)",
+  "linear-gradient(135deg, #24211b, #8a6d33)",
 ];
+
+/* Foto reali da js/gallery-data.js (se caricato), abbinate per nome location. */
+function normName(s) {
+  return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+function photosFor(loc) {
+  if (typeof GALLERY === "undefined") return [];
+  const key = normName(loc.name);
+  return GALLERY.filter((p) => normName(p.location) === key);
+}
+function setCover(el, loc) {
+  const real = photosFor(loc);
+  if (real.length) {
+    el.style.background = `#161512 url("${real[0].thumb}") center/cover no-repeat`;
+    el.textContent = "";
+    el.setAttribute("role", "img");
+    el.setAttribute("aria-label", loc.name);
+  } else {
+    el.style.background = gradientFor(loc.slug);
+    el.textContent = loc.name;
+  }
+}
 
 function gradientFor(seed) {
   let hash = 0;
@@ -53,8 +75,7 @@ function renderLocationCards(container, locations) {
 
     const cover = document.createElement("div");
     cover.className = "location-card-cover";
-    cover.style.background = gradientFor(loc.slug);
-    cover.textContent = loc.name;
+    setCover(cover, loc);
 
     const body = document.createElement("div");
     body.className = "location-card-body";
@@ -82,8 +103,7 @@ function renderLocationDetail(location) {
   const gallery = document.getElementById("gallery-grid");
 
   document.title = `${location.name} — Synthonia`;
-  heroCover.style.background = gradientFor(location.slug);
-  heroCover.textContent = location.name;
+  setCover(heroCover, location);
   breadcrumbName.textContent = location.name;
   nameEl.textContent = location.name;
   taglineEl.textContent = location.tagline;
@@ -110,7 +130,16 @@ function renderLocationDetail(location) {
   }
 
   gallery.innerHTML = "";
-  if (location.photos.length === 0) {
+  const real = photosFor(location);
+  if (real.length) {
+    real.forEach((photo) => {
+      const a = document.createElement("a");
+      a.className = "gallery-photo gallery-photo--img";
+      a.href = photo.src;
+      a.innerHTML = `<img src="${photo.thumb}" alt="DJ set Synthonia a ${location.name}" loading="lazy" />`;
+      gallery.appendChild(a);
+    });
+  } else if (location.photos.length === 0) {
     gallery.innerHTML = '<p class="empty-state">Galleria fotografica in arrivo.</p>';
   } else {
     location.photos.forEach((photo, index) => {

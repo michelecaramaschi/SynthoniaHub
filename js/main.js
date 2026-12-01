@@ -20,20 +20,20 @@ function initMobileNav() {
   });
 }
 
+const IS_EN = document.documentElement.lang === "en";
+const L = IS_EN
+  ? { hello: "Hi Synthonia! I'd like a quote for an event.", name: "Name", phone: "Phone", type: "Event type", date: "Event date", guests: "Guests", loc: "Venue", details: "Details", missing: "Please fill in the required fields (name, phone, event type).", opening: "Opening WhatsApp..." }
+  : { hello: "Ciao Synthonia! Vorrei richiedere un preventivo per un evento.", name: "Nome", phone: "Telefono", type: "Tipo di evento", date: "Data evento", guests: "Numero invitati", loc: "Location di interesse", details: "Dettagli", missing: L.missing, opening: "Apertura di WhatsApp in corso..." };
+
 function buildWhatsAppMessage(data) {
-  const lines = [
-    "Ciao Synthonia! Vorrei richiedere un preventivo per un evento.",
-    "",
-    `Nome: ${data.name}`,
-    `Telefono: ${data.phone}`,
-  ];
+  const lines = [L.hello, "", `${L.name}: ${data.name}`, `${L.phone}: ${data.phone}`];
 
   if (data.email) lines.push(`Email: ${data.email}`);
-  lines.push(`Tipo di evento: ${data.eventType}`);
-  if (data.eventDate) lines.push(`Data evento: ${data.eventDate}`);
-  if (data.guests) lines.push(`Numero invitati: ${data.guests}`);
-  if (data.location) lines.push(`Location di interesse: ${data.location}`);
-  if (data.message) lines.push("", `Dettagli: ${data.message}`);
+  lines.push(`${L.type}: ${data.eventType}`);
+  if (data.eventDate) lines.push(`${L.date}: ${data.eventDate}`);
+  if (data.guests) lines.push(`${L.guests}: ${data.guests}`);
+  if (data.location) lines.push(`${L.loc}: ${data.location}`);
+  if (data.message) lines.push("", `${L.details}: ${data.message}`);
 
   return lines.join("\n");
 }
@@ -51,7 +51,7 @@ function initQuoteForm() {
     const eventType = form.eventType.value;
 
     if (!name || !phone || !eventType) {
-      status.textContent = "Compila i campi obbligatori (nome, telefono, tipo di evento).";
+      status.textContent = L.missing;
       status.className = "form-status error";
       return;
     }
@@ -70,7 +70,8 @@ function initQuoteForm() {
     const text = buildWhatsAppMessage(data);
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
-    status.textContent = "Apertura di WhatsApp in corso...";
+    status.textContent = L.opening;
+    if (window.synthoniaTrack) window.synthoniaTrack("whatsapp", "quote_form");
     status.className = "form-status success";
 
     window.open(url, "_blank", "noopener");
