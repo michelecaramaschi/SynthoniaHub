@@ -1216,3 +1216,9 @@ textarea {
 .cookie-bar a { color: var(--gold); }
 .cookie-bar div { display: flex; gap: 10px; }
 .cookie-bar .btn { padding: 10px 20px; }
+
+/* Menu su una riga con le voci Galleria/EN aggiunte */
+.nav-links a { white-space: nowrap; }
+@media (min-width: 1001px) and (max-width: 1440px) {
+  .nav-links { gap: 20px; letter-spacing: 0.16em; }
+}
