@@ -1252,5 +1252,6 @@ textarea {
 
 /* Carosello banner */
 .services-photo.is-carousel { position: relative; }
-.services-photo.is-carousel img { position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease; object-position: center; }
-.services-photo.is-carousel img.active { opacity: 1; }
+.services-photo.is-carousel img { position: absolute; inset: 0; opacity: 0; z-index: 0; object-position: center; }
+.services-photo.is-carousel img.prev { opacity: 1; z-index: 1; }
+.services-photo.is-carousel img.active { opacity: 1; z-index: 2; transition: opacity .45s ease; }

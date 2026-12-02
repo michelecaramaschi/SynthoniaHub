@@ -28,7 +28,9 @@
       const after = imgs[(n + 1) % imgs.length];
       if (after.dataset.src) { after.src = after.dataset.src; delete after.dataset.src; }
       if (!imgs[n].complete) return; // aspetta che la prossima sia caricata
+      imgs.forEach((im) => im.classList.remove("prev"));
       imgs[cur].classList.remove("active");
+      imgs[cur].classList.add("prev");
       imgs[n].classList.add("active");
       cur = n;
     }
