@@ -6,9 +6,9 @@
  */
 
 const PLACEHOLDER_GRADIENTS = [
-  "linear-gradient(135deg, #1c1a16, #3a3328)",
-  "linear-gradient(135deg, #161512, #4a3d26)",
-  "linear-gradient(135deg, #24211b, #8a6d33)",
+  "linear-gradient(135deg, #161616, #2e2e2e)",
+  "linear-gradient(135deg, #121212, #3a3a3a)",
+  "linear-gradient(135deg, #1c1c1c, #474747)",
 ];
 
 /* Foto reali da js/gallery-data.js (se caricato), abbinate per nome location. */
