@@ -63,7 +63,10 @@ function initQuoteForm() {
       eventType,
       eventDate: form.eventDate.value,
       guests: form.guests.value.trim(),
-      location: form.location.value,
+      location:
+        form.location.value === "__other"
+          ? (form.locationOther && form.locationOther.value.trim()) || (IS_EN ? "Other / not chosen yet" : "Altra / non ancora scelta")
+          : form.location.value,
       message: form.message.value.trim(),
     };
 

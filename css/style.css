@@ -1227,3 +1227,25 @@ textarea {
 @media (min-width: 1001px) {
   .nav-links { gap: 20px; letter-spacing: 0.16em; }
 }
+
+/* ---------- Tendina location nel menu (desktop) ---------- */
+.nav-links .has-dropdown { position: relative; }
+.nav-dropdown {
+  position: absolute; top: 100%; left: 50%; transform: translate(-50%, 8px);
+  padding-top: 18px; opacity: 0; visibility: hidden; transition: opacity .2s, transform .2s; z-index: 200;
+}
+.has-dropdown:hover .nav-dropdown, .has-dropdown:focus-within .nav-dropdown { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.nav-dropdown-inner {
+  display: grid; grid-template-columns: repeat(4, minmax(150px, 1fr)); gap: 18px 28px;
+  width: min(880px, 92vw); max-height: 70vh; overflow-y: auto;
+  background: var(--black); border: 1px solid var(--border); padding: 26px 28px 18px;
+  box-shadow: var(--shadow);
+}
+.nav-dropdown-group { display: flex; flex-direction: column; gap: 6px; }
+.nav-dropdown-title { color: var(--gold); font-weight: 600; margin-bottom: 4px; }
+.nav-dropdown-group a, .nav-dropdown-all { text-transform: none; letter-spacing: .02em; font-size: .82rem; font-weight: 400; white-space: normal; }
+.nav-dropdown-all {
+  display: block; background: var(--black); border: 1px solid var(--border); border-top: 0;
+  padding: 12px 28px; text-transform: uppercase; letter-spacing: .18em; font-size: .7rem;
+}
+@media (max-width: 1000px) { .nav-dropdown { display: none; } }
