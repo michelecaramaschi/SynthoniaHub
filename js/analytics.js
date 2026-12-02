@@ -10,7 +10,7 @@
 const TRACKING = {
   GA4_ID: "",
   ADS_ID: "AW-18603892168",
-  ADS_WHATSAPP_LABEL: "",
+  ADS_WHATSAPP_LABEL: "JTK8CLeohMQdEMi7g6dF", // conversione "Click WhatsApp Synthonia"
 };
 
 (function () {
