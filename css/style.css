@@ -1249,3 +1249,8 @@ textarea {
   padding: 12px 28px; text-transform: uppercase; letter-spacing: .18em; font-size: .7rem;
 }
 @media (max-width: 1000px) { .nav-dropdown { display: none; } }
+
+/* Carosello banner */
+.services-photo.is-carousel { position: relative; }
+.services-photo.is-carousel img { position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease; object-position: center; }
+.services-photo.is-carousel img.active { opacity: 1; }
