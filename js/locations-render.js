@@ -20,6 +20,13 @@ function photosFor(loc) {
   const key = normName(loc.name);
   return GALLERY.filter((p) => normName(p.location) === key);
 }
+function placeOf(loc) {
+  return [loc.city, loc.province].filter(Boolean).join(", ");
+}
+function withPhotosFirst(locations) {
+  return [...locations].sort((a, b) => (photosFor(b).length > 0) - (photosFor(a).length > 0));
+}
+
 function setCover(el, loc, large) {
   const real = photosFor(loc);
   if (real.length) {
@@ -47,7 +54,7 @@ function renderEventRows(container, locations) {
 
   const rows = locations
     .flatMap((loc) => loc.events.map((event) => ({ ...event, loc })))
-    .sort((a, b) => new Date(b.date) - new Date(a.date));
+    .sort((a, b) => (b.date || "0") > (a.date || "0") ? 1 : (b.date || "0") < (a.date || "0") ? -1 : 0);
 
   rows.forEach(({ name, loc }) => {
     const row = document.createElement("div");
@@ -56,7 +63,7 @@ function renderEventRows(container, locations) {
       <div class="event-row-info">
         <h3>${name}</h3>
         <div class="event-row-meta">
-          <span>${loc.city}, ${loc.province}</span>
+          <span>${placeOf(loc)}</span>
         </div>
       </div>
     `;
@@ -68,7 +75,7 @@ function renderLocationCards(container, locations) {
   if (!container) return;
   container.innerHTML = "";
 
-  locations.forEach((loc) => {
+  withPhotosFirst(locations).forEach((loc) => {
     const card = document.createElement("a");
     card.className = "location-card";
     card.href = `location.html?slug=${encodeURIComponent(loc.slug)}`;
@@ -80,7 +87,7 @@ function renderLocationCards(container, locations) {
     const body = document.createElement("div");
     body.className = "location-card-body";
     body.innerHTML = `
-      <span class="location-card-city">${loc.city}, ${loc.province}</span>
+      <span class="location-card-city">${placeOf(loc)}</span>
       <h3>${loc.name}</h3>
       <p>${loc.tagline}</p>
     `;
@@ -108,8 +115,9 @@ function renderLocationDetail(location) {
   nameEl.textContent = location.name;
   taglineEl.textContent = location.tagline;
   descEl.textContent = location.description;
-  cityEl.textContent = `${location.city}, ${location.province}`;
-  capacityEl.textContent = location.capacity;
+  cityEl.textContent = placeOf(location);
+  if (!placeOf(location)) cityEl.parentElement.hidden = true;
+  if (capacityEl) capacityEl.parentElement.hidden = true;
   eventsCountEl.textContent = location.events.length;
 
   eventsList.innerHTML = "";
