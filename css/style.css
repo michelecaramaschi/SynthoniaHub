@@ -1219,6 +1219,6 @@ textarea {
 
 /* Menu su una riga con le voci Galleria/EN aggiunte */
 .nav-links a { white-space: nowrap; }
-@media (min-width: 1001px) and (max-width: 1440px) {
+@media (min-width: 1001px) {
   .nav-links { gap: 20px; letter-spacing: 0.16em; }
 }

@@ -20,10 +20,10 @@ function photosFor(loc) {
   const key = normName(loc.name);
   return GALLERY.filter((p) => normName(p.location) === key);
 }
-function setCover(el, loc) {
+function setCover(el, loc, large) {
   const real = photosFor(loc);
   if (real.length) {
-    el.style.background = `#161512 url("${real[0].thumb}") center/cover no-repeat`;
+    el.style.background = `#161512 url("${large ? real[0].src : real[0].thumb}") center/cover no-repeat`;
     el.textContent = "";
     el.setAttribute("role", "img");
     el.setAttribute("aria-label", loc.name);
@@ -103,7 +103,7 @@ function renderLocationDetail(location) {
   const gallery = document.getElementById("gallery-grid");
 
   document.title = `${location.name} — Synthonia`;
-  setCover(heroCover, location);
+  setCover(heroCover, location, true);
   breadcrumbName.textContent = location.name;
   nameEl.textContent = location.name;
   taglineEl.textContent = location.tagline;
