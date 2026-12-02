@@ -32,4 +32,4 @@ e visitare `http://localhost:8000`.
 
 ### Brand identity 2027
 
-Palette nero `#0E0E0E` / oro `#C5A467` / bianco, con avorio `#F4F0E8` per i blocchi chiari. Titoli in Cormorant Garamond, testi ed etichette in Urbanist (Google Fonts, importati in `css/style.css`). Logo: `assets/img/logo-white.png` (header), `assets/img/logo-gold.png` (footer), pittogramma `assets/img/sy-gold.svg`.
+Palette nero `#0E0E0E` / bianco `#FFFFFF` (accenti in bianco, ex oro), con avorio `#F4F0E8` per i blocchi chiari. Font unico Montserrat (Google Fonts, importato in `css/style.css`). Logo: `assets/img/logo-white.png` (header e footer), pittogramma `assets/img/sy-white.svg`.
